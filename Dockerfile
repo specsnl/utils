@@ -8,7 +8,7 @@ FROM caarlos0/svu:3.4.4 AS svu
 FROM mikefarah/yq:4.54.3 AS yq
 
 # Latest version of Alpine image: https://hub.docker.com/_/alpine/tags
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 # Task repository: https://taskfile.dev/docs/installation#cloudsmith
 ADD --checksum=sha256:ba20fb60492ecf172fb968f2f9078cb14552dc57609980cb747b5003e80612fd \
@@ -22,20 +22,20 @@ RUN echo "@task https://dl.cloudsmith.io/public/task/task/alpine/v$(cut -d. -f1,
         curl~=8.23 \
         wget~=1.25 \
         jq~=1.8 \
-        sed~=4.9 \
+        sed~=4.10 \
         pcre-tools~=8.45 \
-        openssh-keygen~=10.3 \
+        openssh-keygen~=10.6 \
         pass~=1.7 \
-        gnupg~=2.4 \
-        git~=2.54 \
+        gnupg~=2.5 \
+        git~=2.56 \
         sops=~3.12 \
-        age~=1.3 \
+        age~=1.4 \
         openssl~=3.5 \
         wireguard-tools-wg~=1.0 \
-        github-cli~=2.97 \
-        task@task~=3.54 \
+        github-cli~=2.106 \
+        task@task~=3.55 \
     && apk add --no-cache --upgrade --no-progress --virtual .usermod \
-        shadow~=4.18 \
+        shadow~=4.20 \
     && usermod --shell /bin/bash root \
     && for i in $(seq 500 1999); do echo "user:x:$i:$i::/home:/sbin/nologin"; done >> /etc/passwd \
     && apk del .usermod
