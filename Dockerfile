@@ -5,10 +5,10 @@
 FROM caarlos0/svu:3.4.4 AS svu
 
 # Latest version of yq: https://hub.docker.com/r/mikefarah/yq/tags
-FROM mikefarah/yq:4.54.3 AS yq
+FROM mikefarah/yq:4.55.1 AS yq
 
 # Latest version of Alpine image: https://hub.docker.com/_/alpine/tags
-FROM alpine:3.25.0
+FROM alpine:3.25.1
 
 # Task repository: https://taskfile.dev/docs/installation#cloudsmith
 ADD --checksum=sha256:ba20fb60492ecf172fb968f2f9078cb14552dc57609980cb747b5003e80612fd \
@@ -19,7 +19,7 @@ RUN echo "@task https://dl.cloudsmith.io/public/task/task/alpine/v$(cut -d. -f1,
     && apk add --no-cache --upgrade --no-progress \
         'ca-certificates>=20261020' \
         bash~=5.3 \
-        curl~=8.23 \
+        curl~=8.24 \
         wget~=1.25 \
         jq~=1.8 \
         sed~=4.10 \
